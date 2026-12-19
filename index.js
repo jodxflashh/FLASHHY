@@ -17,8 +17,8 @@ const CHAT_CHANNEL = '1581252293838508072';
 const NOTIFY_CHANNEL = '1581249804590252033';
 
 const YOUTUBE_CHANNELS = [
-  { name: 'FLASHH', id: 'PASTE_FLASHH_CHANNEL_ID' },
-  { name: 'AAYU', id: 'PASTE_AAYU_CHANNEL_ID' }
+  { name: 'FLASHH', id: 'UCTp43UzBPeuTTxond6LG9Ag' },
+  { name: 'AAYU', id: 'UCcgvyBzO42YwYl6U540fj2Q' }
 ];
 
 const seenVideos = new Set();
