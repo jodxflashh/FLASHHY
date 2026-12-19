@@ -1,5 +1,4 @@
 
-
 const { Client, GatewayIntentBits } = require('discord.js');
 const Parser = require('rss-parser');
 
@@ -26,6 +25,7 @@ let initialized = false;
 
 client.once('ready', () => {
   console.log('🔥 FLASHHY is online!');
+
   checkVideos();
   setInterval(checkVideos, 60000);
 });
@@ -35,32 +35,44 @@ client.on('messageCreate', async message => {
 
   const text = message.content.toLowerCase().trim();
 
-  if (text === '!ping')
+  if (text === '!ping') {
     return message.reply('⚔️ FLASHHY is online!');
+  }
 
-  if (text === '!help')
-    return message.reply('⚔️ Commands: !ping, !help, !rules');
+  if (text === '!help') {
+    return message.reply(
+      '⚔️ **DEADLY SMP COMMANDS**\n!ping - Bot status\n!help - Help\n!rules - Server rules'
+    );
+  }
 
-  if (text === '!rules')
-    return message.reply('📜 Respect players, no spam, no harassment. Respect staff!');
+  if (text === '!rules') {
+    return message.reply(
+      '📜 Respect players, no spam, no harassment. Respect staff!'
+    );
+  }
 
   if (message.channel.id !== CHAT_CHANNEL) return;
 
-  if (text === 'hi' || text === 'hello')
+  if (text === 'hi' || text === 'hello') {
     return message.reply(`Hello ${message.author.username}! ⚔️`);
+  }
 
-  if (text.includes('deadly smp'))
+  if (text.includes('how are you')) {
+    return message.reply("I'm doing great! Welcome to DEADLY SMP ⚔️");
+  }
+
+  if (text.includes('deadly smp')) {
     return message.reply('🔥 Welcome to DEADLY SMP!');
+  }
 });
 
 async function checkVideos() {
   try {
     const channel = await client.channels.fetch(NOTIFY_CHANNEL);
-    if (!channel) return;
+
+    if (!channel || !channel.isTextBased()) return;
 
     for (const yt of YOUTUBE_CHANNELS) {
-      if (yt.id.startsWith('PASTE_')) continue;
-
       try {
         const feed = await parser.parseURL(
           `https://www.youtube.com/feeds/videos.xml?channel_id=${yt.id}`
@@ -80,7 +92,7 @@ async function checkVideos() {
           }
         }
       } catch (error) {
-        console.log(yt.name, error.message);
+        console.log(`YouTube ${yt.name} error:`, error.message);
       }
     }
 
