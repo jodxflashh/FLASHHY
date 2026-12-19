@@ -1,4 +1,5 @@
 
+
 {
   "name": "flashhy",
   "version": "1.0.0",
@@ -6,8 +7,9 @@
   "scripts": {
     "start": "node index.js"
   },
-  "rss-parser": "^3.13.0": {
-    "discord.js": "^14.19.3"
+  "dependencies": {
+    "discord.js": "^14.19.3",
+    "rss-parser": "^3.13.0"
   }
 }
-￼Enter
+
